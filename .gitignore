@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+.env
+dist/
+*.pyc
+venv/
+.venv/
+*.db-shm
+*.db-wal
+desktop.ini
+*.zip
+.DS_Store
+Thumbs.db
+/fraud_detection.db

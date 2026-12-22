@@ -1,0 +1,165 @@
+{
+  "model_name": "XGBoost (d=4, lr=0.04)",
+  "calibration_method": "none",
+  "optimal_threshold": 0.77,
+  "feature_columns": [
+    "sender_account_type_code",
+    "sender_trust_score",
+    "receiver_trust_score",
+    "receiver_is_suspended",
+    "sender_prior_tx_count",
+    "amount_to_avg_ratio",
+    "amount_to_max_ratio",
+    "historical_amount_zscore",
+    "transactions_last_5min",
+    "transactions_last_10min",
+    "transactions_last_30min",
+    "transactions_last_1hour",
+    "transactions_last_24hours",
+    "time_since_last_transaction",
+    "sender_avg_tx_per_10min",
+    "sender_max_tx_per_10min",
+    "tx_10m_vs_sender_avg_ratio",
+    "is_new_receiver",
+    "sender_receiver_transaction_count",
+    "sender_new_receiver_rate",
+    "transaction_hour",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "sender_night_tx_ratio",
+    "sender_hour_activity_ratio",
+    "is_unusual_hour_for_sender"
+  ],
+  "feature_count": 27,
+  "split_protocol": "chronological_70_15_15",
+  "context_aware_baselines": true,
+  "metrics": {
+    "Accuracy": 0.9627,
+    "Precision": 0.6977,
+    "Recall": 0.5882,
+    "F1": 0.6383,
+    "ROC_AUC": 0.9626,
+    "PR_AUC": 0.6831,
+    "Brier_Score": 0.0691,
+    "Threshold": 0.77,
+    "FPR": 0.0151,
+    "FNR": 0.4118,
+    "Confusion_Matrix": {
+      "TN": 2539,
+      "FP": 39,
+      "FN": 63,
+      "TP": 90
+    }
+  },
+  "validation_comparison": {
+    "XGBoost (d=4, lr=0.04)": {
+      "Accuracy": 0.9656,
+      "Precision": 0.7107,
+      "Recall": 0.5931,
+      "F1": 0.6466,
+      "ROC_AUC": 0.9662,
+      "PR_AUC": 0.6933,
+      "Brier_Score": 0.0673,
+      "Threshold": 0.77,
+      "FPR": 0.0135,
+      "FNR": 0.4069,
+      "Confusion_Matrix": {
+        "TN": 2550,
+        "FP": 35,
+        "FN": 59,
+        "TP": 86
+      }
+    },
+    "HistGradientBoosting": {
+      "Accuracy": 0.9626,
+      "Precision": 0.6547,
+      "Recall": 0.6276,
+      "F1": 0.6408,
+      "ROC_AUC": 0.9635,
+      "PR_AUC": 0.681,
+      "Brier_Score": 0.0645,
+      "Threshold": 0.75,
+      "FPR": 0.0186,
+      "FNR": 0.3724,
+      "Confusion_Matrix": {
+        "TN": 2537,
+        "FP": 48,
+        "FN": 54,
+        "TP": 91
+      }
+    },
+    "XGBoost (d=3, lr=0.05)": {
+      "Accuracy": 0.9641,
+      "Precision": 0.6794,
+      "Recall": 0.6138,
+      "F1": 0.6449,
+      "ROC_AUC": 0.9634,
+      "PR_AUC": 0.6716,
+      "Brier_Score": 0.0774,
+      "Threshold": 0.77,
+      "FPR": 0.0162,
+      "FNR": 0.3862,
+      "Confusion_Matrix": {
+        "TN": 2543,
+        "FP": 42,
+        "FN": 56,
+        "TP": 89
+      }
+    },
+    "Random Forest": {
+      "Accuracy": 0.9564,
+      "Precision": 0.6275,
+      "Recall": 0.4414,
+      "F1": 0.5182,
+      "ROC_AUC": 0.8982,
+      "PR_AUC": 0.5589,
+      "Brier_Score": 0.0667,
+      "Threshold": 0.54,
+      "FPR": 0.0147,
+      "FNR": 0.5586,
+      "Confusion_Matrix": {
+        "TN": 2547,
+        "FP": 38,
+        "FN": 81,
+        "TP": 64
+      }
+    },
+    "Extra Trees": {
+      "Accuracy": 0.9414,
+      "Precision": 0.4051,
+      "Recall": 0.2207,
+      "F1": 0.2857,
+      "ROC_AUC": 0.7845,
+      "PR_AUC": 0.2529,
+      "Brier_Score": 0.1434,
+      "Threshold": 0.63,
+      "FPR": 0.0182,
+      "FNR": 0.7793,
+      "Confusion_Matrix": {
+        "TN": 2538,
+        "FP": 47,
+        "FN": 113,
+        "TP": 32
+      }
+    },
+    "Logistic Regression": {
+      "Accuracy": 0.8392,
+      "Precision": 0.1549,
+      "Recall": 0.4552,
+      "F1": 0.2312,
+      "ROC_AUC": 0.7548,
+      "PR_AUC": 0.1359,
+      "Brier_Score": 0.1923,
+      "Threshold": 0.63,
+      "FPR": 0.1393,
+      "FNR": 0.5448,
+      "Confusion_Matrix": {
+        "TN": 2225,
+        "FP": 360,
+        "FN": 79,
+        "TP": 66
+      }
+    }
+  }
+}
