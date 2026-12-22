@@ -10,7 +10,7 @@ sys.path.append(str(BASE_DIR))
 from backend.ml.predict import FraudPredictor
 
 def run_alignment_check():
-    db_path = BASE_DIR / "fraud_detection.db"
+    db_path = BASE_DIR / "database" / "browser.db"
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()

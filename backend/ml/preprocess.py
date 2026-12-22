@@ -10,8 +10,7 @@ class DataPreprocessor:
         self.project_root = Path(__file__).resolve().parent.parent
 
         self.database_path = (
-            self.project_root /
-            "database" /
+            self.project_root.parent / "database" /
             "fraud_detection.db"
         )
 

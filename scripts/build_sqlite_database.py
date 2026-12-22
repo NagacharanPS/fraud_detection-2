@@ -1,8 +1,8 @@
 """
 Builds SQLite Database from all project CSV datasets for DB Browser for SQLite.
 Creates indexed SQLite database files in:
-- dataset/fraud_detection.db
-- fraud_detection.db (root directory for quick access in DB Browser)
+- database/mirror.db
+- database/browser.db (inspection copy for quick access in DB Browser)
 """
 
 import os
@@ -170,9 +170,10 @@ def import_csv_to_sqlite(db_conn: sqlite3.Connection, table_name: str, csv_path:
         print(f"[OK] Imported table '{table_name}' ({total_rows:,} rows) with schema ({len(headers)} columns)")
 
 def main():
-    target_db_path = BASE_DIR / "dataset" / "fraud_detection.db"
-    root_db_path = BASE_DIR / "fraud_detection.db"
+    target_db_path = BASE_DIR / "database" / "mirror.db"
+    root_db_path = BASE_DIR / "database" / "browser.db"
 
+    target_db_path.parent.mkdir(parents=True, exist_ok=True)
     # Connect to existing or new database
     print("\n=======================================================")
     print("Generating/Updating SQLite Database for DB Browser for SQLite")
@@ -244,9 +245,9 @@ def main():
     conn.commit()
     conn.close()
 
-    # Create root and backend copies
+    # Create inspection and primary copies
     shutil.copyfile(str(target_db_path), str(root_db_path))
-    backend_db_path = BASE_DIR / "backend" / "database" / "fraud_detection.db"
+    backend_db_path = BASE_DIR / "database" / "fraud_detection.db"
     if backend_db_path.parent.exists():
         shutil.copyfile(str(target_db_path), str(backend_db_path))
 

@@ -13,7 +13,7 @@ import {
   findUser as dbFindUser,
   getAllUsers as dbGetAllUsers,
   deleteUserData as dbDeleteUserData,
-} from "./backend/database/authDatabase";
+} from "./database/authDatabase";
 import {
   fetchNetworkGraphData,
   fetchAccountDeepAudit,
@@ -21,7 +21,7 @@ import {
   traceFundFlowPath,
   fetchSharedDevicesSummary,
   setGraphAccounts,
-} from "./src/services/graphService";
+} from "./services/graphService";
 
 interface Account {
   account_id: string;
@@ -656,8 +656,8 @@ async function startServer() {
   function getFraudDb(): any {
     if (sharedFraudDb) return sharedFraudDb;
     const dbPaths = [
-      path.resolve(process.cwd(), "backend/database/fraud_detection.db"),
-      path.resolve(process.cwd(), "dataset/fraud_detection.db"),
+      path.resolve(process.cwd(), "database/fraud_detection.db"),
+      path.resolve(process.cwd(), "database/mirror.db"),
     ];
     for (const p of dbPaths) {
       if (fs.existsSync(p)) {
@@ -3058,6 +3058,7 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
+      root: path.resolve(process.cwd(), "frontend"),
       server: {
         middlewareMode: true,
         allowedHosts: true,

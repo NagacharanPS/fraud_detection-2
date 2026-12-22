@@ -12,3 +12,7 @@ desktop.ini
 .DS_Store
 Thumbs.db
 /fraud_detection.db
+
+/database/*.db
+/database/*.db-journal
+/database/backup-*/

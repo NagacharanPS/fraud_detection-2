@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_RAW_DIR = BASE_DIR / "dataset" / "raw"
 DATASET_PROCESSED_DIR = BASE_DIR / "dataset" / "processed"
 MODELS_DIR = BASE_DIR / "models"
-BACKEND_MODELS_DIR = BASE_DIR / "backend" / "ml" / "models"
+BACKEND_MODELS_DIR = MODELS_DIR / "behavior"
 
 # Ensure directories exist
 DATASET_RAW_DIR.mkdir(parents=True, exist_ok=True)

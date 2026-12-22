@@ -15,7 +15,7 @@ db = SQLAlchemy()
 
 # Database file path
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE_PATH = os.path.join(BASE_DIR, "fraud_detection.db")
+DATABASE_PATH = os.path.join(os.path.dirname(os.path.dirname(BASE_DIR)), "database", "fraud_detection.db")
 
 # SQLite URL
 DATABASE_URL = f"sqlite:///{DATABASE_PATH}"

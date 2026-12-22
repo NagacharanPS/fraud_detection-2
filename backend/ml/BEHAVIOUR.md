@@ -1,6 +1,6 @@
 # Behaviour model audit
 
-Run `python backend/ml/train_model.py`, `python backend/ml/check_behaviour.py`, `npm.cmd run build`, and `python backend/ml/check_api.py` from the project root. The Express bridge loads models/behaviour.json through predict.py. Legacy pickle files and evaluation_report.json belong to earlier pipelines. See behaviour_report.json and sensitivity.json for this run.
+Run `python backend/ml/train_model.py`, `python backend/ml/check_behaviour.py`, `npm.cmd run build`, and `python backend/ml/check_api.py` from the project root. The Express bridge loads models/behavior/behaviour.json through predict.py. Legacy pickle files and evaluation_report.json belong to earlier pipelines. See behaviour_report.json and sensitivity.json for this run.
 
 ## Diagnosis
 

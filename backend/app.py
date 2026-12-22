@@ -66,8 +66,7 @@ def create_app():
     # Database Configuration
     # -----------------------------------
     db_path = os.path.join(
-    CURRENT_DIR,
-    "database",
+    os.path.dirname(CURRENT_DIR), "database",
     "fraud_detection.db",
 )
 

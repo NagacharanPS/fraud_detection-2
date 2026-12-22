@@ -28,8 +28,8 @@ let dbInstance: any = null;
 function getDb(): any {
   if (dbInstance) return dbInstance;
   const dbPaths = [
-    path.resolve(process.cwd(), "backend/database/fraud_detection.db"),
-    path.resolve(process.cwd(), "dataset/fraud_detection.db"),
+    path.resolve(process.cwd(), "database/fraud_detection.db"),
+    path.resolve(process.cwd(), "database/mirror.db"),
   ];
 
   for (const p of dbPaths) {
@@ -107,7 +107,7 @@ export function setGraphAccounts(accounts: Map<string, any>) {
   }
 }
 
-const scoreFile = path.resolve(process.cwd(), "backend/ml/models/graph_scores.json.gz");
+const scoreFile = path.resolve(process.cwd(), "models/behavior/graph_scores.json.gz");
 let snapshot: Record<string, [number,string,string[][]]> = {};
 let loadedAt = 0;
 

@@ -86,7 +86,7 @@ class UPIPreprocessor:
         for name, obj in artifacts.items():
             joblib.dump(obj, MODELS_DIR / name)
             joblib.dump(obj, BACKEND_MODELS_DIR / name)
-        print("Preprocessing artifacts successfully saved to models/ and backend/ml/models/")
+        print("Preprocessing artifacts successfully saved to models/ and models/behavior/")
 
 if __name__ == "__main__":
     feat_file = DATASET_PROCESSED_DIR / "features_engineered.csv"

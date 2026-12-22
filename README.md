@@ -4,27 +4,15 @@ An enterprise-grade real-time UPI Fraud Detection & Prevention System powered by
 
 ---
 
-## 📁 Project Architecture Overview
+## Project layout
 
-This project uses a modern **Unified Full-Stack Architecture**:
+- `frontend/` contains React source, public assets, HTML and Vite configuration.
+- `backend/server.ts` starts Express and serves the frontend. Backend services, database adapters and Python ML code live under `backend/`.
+- `models/` holds saved models and evaluation results. The live predictor and graph service use `models/behavior/`, and face recognition uses `models/face/`.
+- `database/` contains the primary SQLite ledger (`fraud_detection.db`), its authentication mirror (`mirror.db`), the inspection copy (`browser.db`), the legacy UPI database and SQL schema. Keep local databases private.
+- `dataset/` holds raw and processed training data.
 
-- **`src/`** ➡️ **React 18 Frontend Application** (Vite + Tailwind CSS + Lucide / React Icons)
-  - `src/components/`: PaymentForm, DeviceSecurityModal (Biometrics & SMS OTP), Navbar, AccountSelector, etc.
-  - `src/context/AuthContext.jsx`: User Authentication, session management, and persona switching.
-  - `src/pages/`: Dashboard, Analytics, Live Fraud Feed, Audit Logs, Settings.
-- **`server.ts`** ➡️ **Full-Stack Express + Vite Integration Server**
-  - Serves API routes (`/api/auth/*`, `/api/transfer/*`, `/api/payment/*`, `/api/dashboard/*`).
-  - Contains in-memory / relational data storage for users, accounts, biometric embeddings, and audit logs.
-  - Integrates directly with Python ML model inference (`backend/ml/predict.py`).
-  - Seamlessly serves the React frontend via Vite middleware.
-- **`backend/`** ➡️ **Python ML Engine & Data Science Models**
-  - `backend/ml/`: Extra Trees classifier, feature encoders, risk predictors.
-  - `backend/data/`: Account datasets and historical transactions.
-- **`package.json` & `vite.config.js`** ➡️ Root build and runtime configurations.
-
-> **Note on Folder Structure**: In this unified setup, the frontend source code is located in the root **`src/`** directory (not a nested `frontend/` folder), allowing both the backend API and frontend React client to run seamlessly on a single port (**`http://localhost:3000`**).
-
----
+Run npm commands from the repository root. Both the frontend and API use port 3000.
 
 ## 🚀 How to Run in Local VS Code (Quick Start)
 
@@ -36,7 +24,7 @@ This project uses a modern **Unified Full-Stack Architecture**:
 
 ### 2. Extract & Open in VS Code
 1. Extract the downloaded `upi_payguard_project.zip` file.
-2. Open VS Code and open the extracted project root folder (where `package.json` and `server.ts` are visible in the root).
+2. Open VS Code and open the extracted project root folder (where `package.json` is visible in the root).
 
 ---
 

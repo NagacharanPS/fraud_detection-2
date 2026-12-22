@@ -21,8 +21,8 @@ def post(path, **body):
         return json.load(error)
 
 with tempfile.TemporaryDirectory() as folder:
-    for name in ("backend/data/accounts.csv","backend/database/fraud_detection.db",
-                 "backend/ml/predict.py","backend/ml/models/behaviour.json","backend/ml/models/graph_scores.json.gz"):
+    for name in ("backend/data/accounts.csv","database/fraud_detection.db",
+                 "backend/ml/predict.py","models/behavior/behaviour.json","models/behavior/graph_scores.json.gz"):
         dest = Path(folder)/name
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(name,dest)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as folder:
     try:
         time.sleep(2)
         assert server.poll() is None
-        src = Path("src/components/DemoRiskScenarios.jsx").read_text(encoding="utf8")
+        src = Path("frontend/src/components/DemoRiskScenarios.jsx").read_text(encoding="utf8")
         demos = re.findall(r'id: "([a-z]+-\d+)",(.*?)expectedFlow:',src,re.S)
         assert len(demos)==10
         examples = {}

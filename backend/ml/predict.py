@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
-MODEL = Path(__file__).parent / "models" / "behaviour.json"
+MODEL = Path(__file__).resolve().parents[2] / "models" / "behavior" / "behaviour.json"
 GROUPS = {
     "amount": ("Your usual spending", ["relative_amount"]),
     "value": ("Payment amount", ["value", "large"]),

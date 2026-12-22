@@ -3,7 +3,7 @@ import sys
 import sqlite3
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE_PATH = os.path.join(CURRENT_DIR, "fraud_detection.db")
+DATABASE_PATH = os.path.join(os.path.dirname(os.path.dirname(CURRENT_DIR)), "database", "fraud_detection.db")
 
 def add_table():
     conn = sqlite3.connect(DATABASE_PATH)
