@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import API from "../api";
 import {
   FaSearch,
+  FaSync,
   FaExclamationTriangle,
   FaCheckCircle,
   FaTimes,
@@ -12,7 +13,6 @@ import {
   FaMicrochip,
   FaFilter,
 } from "react-icons/fa";
-import GraphHeader from "./graph/GraphHeader";
 import GraphCanvas from "./graph/GraphCanvas";
 import { formatINR } from "./graph/graphStyles";
 import { NodeDetailsPanel, EdgeDetailsPanel } from "./graph/GraphPanels";
@@ -47,16 +47,6 @@ const PILL_BASE = {
   transition: "all 0.15s ease",
 };
 
-function downloadFile(content, filename, mimeType) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
   const [graphData, setGraphData] = useState(EMPTY_DATA);
   const [dataVersion, setDataVersion] = useState(0);
@@ -84,8 +74,6 @@ function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
   const [labelMode, setLabelMode] = useState("smart");
   const [activeLayout, setActiveLayout] = useState("auto");
   const [legendCollapsed, setLegendCollapsed] = useState(false);
-  const [liveUpdateEnabled, setLiveUpdateEnabled] = useState(false);
-
   // Targeted transaction highlight
   const [targetTxnId, setTargetTxnId] = useState(initialTxnId || "");
 
@@ -246,13 +234,6 @@ function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
     endDate,
   ]);
 
-  // Opt-in live graph auto-sync polling
-  useEffect(() => {
-    if (!liveUpdateEnabled) return;
-    const interval = setInterval(() => fetchGraph({ silent: true }), 15000);
-    return () => clearInterval(interval);
-  }, [liveUpdateEnabled, fetchGraph]);
-
   // Incremental account expansion (preserves existing layout!)
   const expandAccountHistory = async (accountId, customLimit = 60) => {
     if (!accountId) return;
@@ -407,42 +388,6 @@ function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
     }
   };
 
-  const handleExportPng = () => {
-    const png = canvasRef.current?.exportPng();
-    if (!png) return;
-    const a = document.createElement("a");
-    a.href = png;
-    a.download = `upi-payguard-graph-${Date.now()}.png`;
-    a.click();
-  };
-
-  const handleExportJson = () => {
-    downloadFile(JSON.stringify(graphData, null, 2), `upi-payguard-graph-${Date.now()}.json`, "application/json");
-  };
-
-  const handleExportCsv = () => {
-    const header = "transaction_id,sender_account,receiver_account,amount,timestamp,risk_score,risk_level,is_fraud,device_id,is_new_device,is_shared_device\n";
-    const rows = (graphData.edges || [])
-      .map((e) => {
-        const d = e.data;
-        return [
-          d.id,
-          d.source,
-          d.target,
-          d.amount,
-          d.timestamp,
-          d.risk_score,
-          d.risk_level,
-          d.is_fraud ?? "",
-          d.device_id ?? "",
-          d.is_new_device ? 1 : 0,
-          d.is_shared_device ? 1 : 0,
-        ].join(",");
-      })
-      .join("\n");
-    downloadFile(header + rows, `upi-payguard-graph-${Date.now()}.csv`, "text/csv;charset=utf-8;");
-  };
-
   const handleSelectNode = useCallback((nodeData) => {
     setSelectedNode(nodeData);
     setSelectedEdge(null);
@@ -471,17 +416,6 @@ function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "14px", width: "100%", fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <GraphHeader
-        summary={graphData.summary}
-        loading={loading}
-        onRefresh={() => fetchGraph()}
-        onExportPng={handleExportPng}
-        onExportCsv={handleExportCsv}
-        onExportJson={handleExportJson}
-        liveUpdateEnabled={liveUpdateEnabled}
-        onToggleLiveUpdate={() => setLiveUpdateEnabled((v) => !v)}
-      />
-
       {toast && (
         <div
           style={{
@@ -564,6 +498,19 @@ function TransactionGraph({ initialTxnId, onClearTargetTxn }) {
               </button>
             )}
           </form>
+
+          <button
+            type="button"
+            onClick={() => fetchGraph()}
+            disabled={loading}
+            style={{
+              ...PILL_BASE, background: "#3656C4", color: "white", border: "none",
+              borderRadius: "9px", padding: "9px 14px", fontSize: "12px",
+              opacity: loading ? 0.65 : 1, cursor: loading ? "wait" : "pointer",
+            }}
+          >
+            <FaSync size={11} aria-hidden="true" /> Refresh
+          </button>
 
           <div style={{ display: "flex", alignItems: "center", gap: "7px", flexWrap: "wrap" }}>
             <label style={selectWrap}>
